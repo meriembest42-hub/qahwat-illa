@@ -17,6 +17,14 @@ jobs:
       - run: mkdir -p www && cp *.html www/index.html
       - run: npm install
       - run: npx cap add android
+      - name: Make icon
+        run: |
+          mkdir -p assets
+          set -- $(ls -S *.png)
+          cp "$1" assets/icon-only.png
+          cp "$2" assets/icon-foreground.png
+          cp "$3" assets/icon-background.png
+          npx @capacitor/assets generate --android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
